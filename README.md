@@ -8,7 +8,7 @@ $$
 \Phi(\sigma)=\prod_i h_i\bigl(\sigma(i)\bigr).
 $$
 
-If two assigned edge--point triangles overlap, then the corresponding points $p,q$ satisfy
+If two assigned edge--point triangles have intersecting interiors, then the corresponding points $p,q$ satisfy
 
 $$
 h_i(p)h_j(q)>h_i(q)h_j(p),

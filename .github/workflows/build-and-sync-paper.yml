@@ -1,7 +1,7 @@
 name: Verify manuscript build
 on:
   push:
-    branches: [main, 'research-revision/geometry-20261203']
+    branches: [main, 'research-revision/geometry-20261203', 'research-revision/formulas-20261203']
     paths:
       - 'paper/main.tex'
       - 'paper/Multiplicative_Area_Potentials_TCS.pdf'
