@@ -1,52 +1,39 @@
-name: Build and synchronize TCS paper PDF
-
+name: Verify manuscript build
 on:
   push:
-    branches: [main]
+    branches: [main, 'research-revision/geometry-20261203']
     paths:
       - 'paper/main.tex'
+      - 'paper/Multiplicative_Area_Potentials_TCS.pdf'
+      - 'paper/SOURCE_AND_PDF_SHA256SUMS'
       - '.github/workflows/build-and-sync-paper.yml'
+  pull_request:
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout paper sources
-        uses: actions/checkout@v4
-
-      - name: Install TeX toolchain
+      - uses: actions/checkout@v4
+      - name: Verify published source and PDF
+        run: sha256sum -c paper/SOURCE_AND_PDF_SHA256SUMS
+      - name: Install LaTeX and PDF inspection tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            latexmk texlive-latex-base texlive-latex-recommended \
-            texlive-latex-extra texlive-publishers \
-            texlive-fonts-recommended
-
-      - name: Build PDF from canonical source
-        shell: bash
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-fonts-recommended poppler-utils
+      - name: Rebuild twice without overwriting the tracked PDF
+        env:
+          SOURCE_DATE_EPOCH: '1796265016'
+          FORCE_SOURCE_DATE: '1'
         run: |
-          cd paper
-          latexmk -pdf -interaction=nonstopmode -halt-on-error \
-            -file-line-error main.tex
-          test -s main.pdf
-          test "$(stat -c%s main.pdf)" -gt 20000
-          mv main.pdf Multiplicative_Area_Potentials_TCS.pdf
-
-      - name: Commit synchronized PDF
-        if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
-        shell: bash
-        run: |
-          sha256sum paper/main.tex paper/Multiplicative_Area_Potentials_TCS.pdf \
-            > paper/SOURCE_AND_PDF_SHA256SUMS
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add paper/Multiplicative_Area_Potentials_TCS.pdf paper/SOURCE_AND_PDF_SHA256SUMS
-          if ! git diff --cached --quiet; then
-            git commit -m 'Synchronize reviewed TCS PDF with current source'
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          for dir in build-a build-b; do
+            mkdir -p "$dir"
+            for pass in 1 2 3; do
+              pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$dir" -jobname=paper "\pdftrailerid{${GITHUB_SHA}}\input{paper/main.tex}"
+            done
+            ! grep -E 'Citation .+ undefined|Reference .+ undefined|There were undefined references|Undefined control sequence|Missing character:' "$dir/paper.log"
+          done
+          cmp build-a/paper.pdf build-b/paper.pdf
+          pdfinfo build-a/paper.pdf
+          git diff --exit-code -- paper/main.tex paper/Multiplicative_Area_Potentials_TCS.pdf paper/SOURCE_AND_PDF_SHA256SUMS

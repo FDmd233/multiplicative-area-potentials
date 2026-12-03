@@ -16,7 +16,7 @@ $$
 
 so swapping the two assigned apices strictly decreases $\Phi$. This proves termination of every legal swap sequence.
 
-The same potential also settles the capacitated variant. In addition, a minimum-potential assignment yields strict pairwise separating lines, giving an alternative proof of Bui's convex-subdivision theorem and a transportation formulation of the construction.
+The same potential also settles the capacitated variant. In addition, a minimum-potential assignment yields strict pairwise separating lines, giving convex regions with prescribed point counts, disjoint interiors and a transportation formulation. This construction does not guarantee that the regions cover the polygon.
 
 ## Manuscript
 

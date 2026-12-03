@@ -59,7 +59,7 @@
 \begin{abstract}
 Let a finite set of points lie in the interior of a strictly convex polygon. Bui proposed a local process that assigns one point to each polygon edge and, whenever two resulting edge--point triangles overlap, swaps their assigned points. He conjectured that every sequence of legal swaps terminates. We prove this conjecture by introducing a multiplicative potential: the product of the inward affine heights of the assigned points over their assigned edges, equivalently the product of twice the corresponding triangle areas. A local overlap yields a strict two-by-two multiplicative inequality, so every legal swap strictly decreases the potential.
 
-We then extend the argument to prescribed edge capacities. For an assignment of several points to each edge, a conflict is an overlap between the convex hulls of the assigned points and their base edges. An extremal-ratio exchange strictly decreases the same potential and therefore terminates. Finally, a globally minimum-potential assignment induces pairwise ratio orderings. Under Bui's general-plus position hypothesis, these orderings admit strict pairwise separating lines. Intersecting the associated half-planes gives edge-attached convex regions containing the prescribed numbers of points. This yields a short alternative proof of Bui's convex-subdivision theorem and a transportation formulation of the construction.
+We then extend the argument to prescribed edge capacities. For an assignment of several points to each edge, a conflict is an overlap between the convex hulls of the assigned points and their base edges. An extremal-ratio exchange strictly decreases the same potential and therefore terminates. Finally, a globally minimum-potential assignment induces pairwise ratio orderings. Under Bui's general-plus position hypothesis, these orderings admit strict pairwise separating lines. Intersecting the associated half-planes gives edge-attached convex regions containing the prescribed numbers of points. This recovers the edge, point-count and disjointness conditions in Bui's subdivision theorem and gives a transportation formulation. The construction does not guarantee that the regions cover the polygon.
 \end{abstract}
 
 \begin{keyword}
@@ -100,7 +100,7 @@ The swap $p\leftrightarrow q$ therefore strictly decreases the product potential
 
 We also retain the same potential when edge $e_i$ must receive a prescribed number $c_i$ of points. A pair of classes conflicts when the interiors of their edge-attached convex hulls intersect. The ratio $\height_i/\height_j$ then selects a point of the first class and a point of the second class whose exchange strictly decreases the potential.
 
-The global minimum of the potential contains more structure. For every pair of edges, all ratios in the first class are no larger than all ratios in the second class. Under the general-plus position condition used by Bui, this weak ordering can be perturbed into a strict geometric separation. Intersecting the resulting half-planes produces the convex regions required by Bui's subdivision theorem \cite[Theorem~4.1]{Bui2025}.
+The global minimum of the potential contains more structure. For every pair of edges, all ratios in the first class are no larger than all ratios in the second class. Under the general-plus position condition used by Bui, this weak ordering can be perturbed into a strict geometric separation. Intersecting the resulting half-planes gives edge-attached convex regions with disjoint interiors and prescribed point counts, as in Bui's subdivision theorem \cite[Theorem~4.1]{Bui2025}. Unlike Bui's construction for positive capacities, these independently chosen separators need not yield a cover.
 
 Our proofs are affine in nature. The determinant in \eqref{eq:height} gives a convenient area interpretation, but the argument only uses positive affine defining functions for the supporting lines of the polygon edges.
 
@@ -438,9 +438,9 @@ The separator lemma is stronger than the disjoint-hull conclusion of \cref{thm:c
 \section{Edge-attached convex regions}
 \label{sec:subdivision}
 
-Bui calls the following family a subdivision even though the regions need not cover all of $P$; a central portion may remain unassigned \cite[Theorem~4.1]{Bui2025}. We retain that terminology.
+We use edge-attached regions without imposing a covering condition. In Bui's construction for positive capacities the regions cover $P$ \cite[Remark~4.3 and proof of Theorem~4.1]{Bui2025}.
 
-\begin{theorem}[Capacitated convex subdivision]
+\begin{theorem}[Capacitated edge-attached regions]
 \label{thm:subdivision}
 Let $P=Q_1\cdots Q_h$ be a strictly convex polygon and let $A\subset\interior P$. Assume that $V(P)\cup A$ is in general-plus position. For nonnegative integers $c_1,\ldots,c_h$ satisfying $\sum_i c_i=|A|$, there exist two-dimensional convex polygons $R_1,\ldots,R_h\subset P$ such that
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -485,10 +485,10 @@ R_i\cap\aff(e_i)=e_i,
 because $e_i$ is the corresponding boundary edge of the strictly convex polygon $P$. Therefore $e_i$ is a one-dimensional face, hence an edge, of $R_i$. The argument is unchanged when $c_i=0$.
 \end{proof}
 
-\begin{corollary}
+\begin{remark}[Comparison with Bui's subdivision]
 \label{cor:bui-subdivision}
-\Cref{thm:subdivision} gives an alternative proof of Bui's convex-subdivision theorem \cite[Theorem~4.1]{Bui2025}.
-\end{corollary}
+\Cref{thm:subdivision} recovers the edge, point-count and disjointness conditions from \cite[Theorem~4.1]{Bui2025}. The independent choices of pairwise separators in \eqref{eq:regions} need not yield a covering of $P$.
+\end{remark}
 
 \balance
 \section{Optimization formulation}
@@ -515,7 +515,7 @@ This statement is polynomial in the standard comparison model for real costs, or
 \section{Concluding remarks}
 \label{sec:conclusion}
 
-The product of edge heights is a complete descent certificate for Bui's local swap process. The same function also controls capacity-preserving exchanges and, at a global minimum, encodes the pairwise order needed to build strict separators. In this sense the local acyclicity theorem and the convex-subdivision theorem arise from one two-by-two multiplicative inequality.
+The product of edge heights is a complete descent certificate for Bui's local swap process. The same function also controls capacity-preserving exchanges and, at a global minimum, encodes the pairwise order needed to build strict separators. Thus local acyclicity and the construction of disjoint edge-attached regions follow from the same two-by-two inequality.
 
 Two questions remain natural. First, the factorial state bound in \cref{thm:bui} is purely finite-state; a polynomial upper bound for every legal execution would require additional structure. Second, Bui asks whether related methods extend when polygon edges are replaced by short chains. The proof of \cref{lem:local-ratio} suggests that such an extension would require affine functions or piecewise-affine gauges whose strict ratio ordering survives overlap.
 

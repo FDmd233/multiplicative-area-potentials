@@ -28,7 +28,7 @@ Statement-level index of the note
 Bui's swap process for \(|A|=h\) ([2, Section 8.2]); the conjecture that every
 sequence of legal swaps terminates (state graph acyclic); announcement of the
 multiplicative-potential proof, the capacitated extension, and the route via
-minimum-potential assignments to Bui's subdivision theorem [2, Theorem 4.1].
+minimum-potential assignments to the edge, point-count and disjointness conditions in Bui's subdivision theorem [2, Theorem 4.1].
 All arguments are affine.
 
 ## 2. Geometric preliminaries (pp. 1–2)
@@ -137,7 +137,7 @@ finiteness).
 
 ## 7. Edge-attached convex regions (pp. 4–5)
 
-- **Theorem 7.1 (Capacitated convex subdivision)**. Let
+- **Theorem 7.1 (Capacitated edge-attached regions)**. Let
   \(P=Q_1\cdots Q_h\) be strictly convex, \(A\subset\operatorname{int}(P)\),
   \(V(P)\cup A\) in general-plus position, and \(c_1,\dots,c_h\ge 0\) with
   \(\sum_i c_i=|A|\). Then there exist two-dimensional convex polygons
@@ -154,9 +154,7 @@ finiteness).
   by complementarity, and a one-sided neighborhood of any midpoint of
   \(e_i\) makes \(R_i\) two-dimensional with \(R_i\cap\operatorname{aff}(e_i)
   =e_i\). The case \(c_i=0\) is unchanged.
-- **Corollary 7.2**. This gives an alternative proof of Bui's
-  convex-subdivision theorem [2, Theorem 4.1]. (Bui's "subdivision" need not
-  cover \(P\); a central portion may remain unassigned.)
+- **Remark 7.2.** The construction recovers Bui's edge, point-count and disjointness conditions. It does not guarantee coverage of \(P\).
 
 ## 8. Optimization formulation (p. 5)
 
