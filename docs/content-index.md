@@ -7,21 +7,21 @@ Statement-level index of the note
 ## Setup and notation
 
 - $P=Q_1Q_2\cdots Q_h\subset\mathbb{R}^2$: strictly convex polygon, vertices
-  counterclockwise; $A\subset\operatorname{int}(P)$: finite point set.
+  counterclockwise; $`A\subset\mathrm{int}(P)`$: finite point set.
 - $e_i=[Q_i,Q_{i+1}]$, indices modulo $h$.
 - **Inward affine height** (Eq. 1, p. 1):
-  $h_i(x)=\det(Q_{i+1}-Q_i,\,x-Q_i)$.
-  For $x\in\operatorname{int}(P)$, $h_i(x)>0$, and $h_i(x)/2$ is the
-  Euclidean area of $\operatorname{conv}(e_i\cup\{x\})$.
-- $\Delta_i(p)=\operatorname{conv}\{Q_i,Q_{i+1},p\}$ (p. 1).
+  $`h_i(x)=\det(Q_{i+1}-Q_i,\,x-Q_i)`$.
+  For $`x\in\mathrm{int}(P)`$, $h_i(x)>0$, and $h_i(x)/2$ is the
+  Euclidean area of $`\mathrm{conv}(e_i\cup\{x\})`$.
+- $`\Delta_i(p)=\mathrm{conv}\{Q_i,Q_{i+1},p\}`$ (p. 1).
 - **Ratio** (Eq. 3, p. 2): $\rho_{ij}(x)=h_i(x)/h_j(x)$, with positive
-  denominators on $\operatorname{int}(P)$.
+  denominators on $`\mathrm{int}(P)`$.
 - Two-dimensional sets **overlap** when their interiors intersect (p. 1);
   this excludes the shared endpoint of triangles on adjacent edges.
 - **Product potential**: Eq. 6 (p. 2) for bijective assignments,
   Eq. 7 (p. 3) for capacitated assignments.
-- $K_i=\operatorname{conv}(e_i\cup S_i)$ (Eq. 8, p. 3); if $S_i=\varnothing$
-  then $K_i=e_i$ and $\operatorname{int}(K_i)=\varnothing$.
+- $`K_i=\mathrm{conv}(e_i\cup S_i)`$ (Eq. 8, p. 3); if $S_i=\varnothing$
+  then $K_i=e_i$ and $`\mathrm{int}(K_i)=\varnothing`$.
 
 ## 1. Introduction (p. 1)
 
@@ -34,9 +34,9 @@ All arguments are affine.
 ## 2. Geometric preliminaries (pp. 1–2)
 
 - **Lemma 2.1** (pp. 1–2). For every $i$:
-  (i) $h_i=0$ on the supporting line $\operatorname{aff}(e_i)$;
-  (ii) $h_i>0$ on $\operatorname{int}(P)$;
-  (iii) if $j\neq i$ and $y\in\operatorname{relint}(e_i)$, then $h_j(y)>0$.
+  (i) $h_i=0$ on the supporting line $`\mathrm{aff}(e_i)`$;
+  (ii) $h_i>0$ on $`\mathrm{int}(P)`$;
+  (iii) if $j\neq i$ and $`y\in\mathrm{relint}(e_i)`$, then $h_j(y)>0$.
   If $e_i,e_j$ are nonadjacent, then $h_j>0$ on the whole compact
   segment $e_i$.
 - **Definition 2.2** (p. 2). A finite set $X\subset\mathbb{R}^2$ is in
@@ -47,12 +47,12 @@ All arguments are affine.
 ## 3. The local multiplicative inequality (p. 2)
 
 - **Lemma 3.1 (Local ratio inequality)**. Let $i\neq j$ and
-  $p,q\in\operatorname{int}(P)$. If
-  $\operatorname{int}(\Delta_i(p))\cap\operatorname{int}(\Delta_j(q))\neq\varnothing$,
+  $`p,q\in\mathrm{int}(P)`$. If
+  $`\mathrm{int}(\Delta_i(p))\cap\mathrm{int}(\Delta_j(q))\neq\varnothing`$,
   then (Eq. 4) $\rho_{ij}(p)>\rho_{ij}(q)$; equivalently (Eq. 5)
   $h_i(p)h_j(q)>h_i(q)h_j(p)$.
   *Proof idea:* for $x$ in the intersection, write $x=\alpha p+(1-\alpha)y$
-  with $y\in\operatorname{relint}(e_i)$; then $h_i(x)=\alpha h_i(p)$ while
+  with $`y\in\mathrm{relint}(e_i)`$; then $h_i(x)=\alpha h_i(p)$ while
   $h_j(x)>\alpha h_j(p)$, so $\rho_{ij}(x)<\rho_{ij}(p)$; symmetrically
   $\rho_{ij}(x)>\rho_{ij}(q)$.
 - **Remark 3.2**. The proof is affine: nonsingular affine transformations
@@ -62,7 +62,7 @@ All arguments are affine.
 ## 4. Termination of Bui's swap process (p. 2)
 
 Assume $|A|=h$; assignments are bijections
-$\sigma:\{1,\dots,h\}\to A$.
+$`\sigma:\{1,\dots,h\}\to A`$.
 **Potential** (Eq. 6): $\Phi(\sigma)=\prod_{i=1}^h h_i(\sigma(i))>0$.
 A **legal swap** exchanges $\sigma(i),\sigma(j)$ for a pair whose triangle
 interiors overlap.
@@ -70,7 +70,7 @@ interiors overlap.
 - **Theorem 4.1 (Bui's acyclicity conjecture)**. Every sequence of legal
   swaps terminates; equivalently, the directed state graph of assignments is
   acyclic.
-  *Proof:* $\Phi(\sigma')/\Phi(\sigma)= h_i(q)h_j(p)\,/\,h_i(p)h_j(q)<1$ by Lemma 3.1; with only $h!$ states, a
+  *Proof:* $`\Phi(\sigma')/\Phi(\sigma)= h_i(q)h_j(p)\,/\,h_i(p)h_j(q)<1`$ by Lemma 3.1; with only $h!$ states, a
   strictly decreasing execution has at most $h!-1$ swaps.
 - **Corollary 4.2**. From any assignment, every selection rule reaches, after
   finitely many swaps, an assignment whose edge–point triangles have pairwise
@@ -87,18 +87,18 @@ interiors overlap.
 Capacities $c_1,\dots,c_h\ge 0$ with $\sum_i c_i=|A|$; a capacitated
 assignment is a partition $A=S_1\sqcup\cdots\sqcup S_h$, $|S_i|=c_i$.
 **Potential** (Eq. 7): $\Phi(S_1,\dots,S_h)=\prod_i\prod_{p\in S_i}h_i(p)$.
-A **conflict** is $\operatorname{int}(K_i)\cap\operatorname{int}(K_j)\neq\varnothing$.
+A **conflict** is $`\mathrm{int}(K_i)\cap\mathrm{int}(K_j)\neq\varnothing`$.
 
 - **Lemma 5.1 (Extremal ratios in an edge-attached hull)**. Fix $i\neq j$.
   (i) If $S_i\neq\varnothing$ and $M_i=\max_{p\in S_i}\rho_{ij}(p)$, then
-  every $x\in\operatorname{int}(K_i)$ satisfies $\rho_{ij}(x)<M_i$.
+  every $`x\in\mathrm{int}(K_i)`$ satisfies $\rho_{ij}(x)<M_i$.
   (ii) If $S_j\neq\varnothing$ and $m_j=\min_{q\in S_j}\rho_{ij}(q)$, then
-  every $x\in\operatorname{int}(K_j)$ satisfies $\rho_{ij}(x)>m_j$.
+  every $`x\in\mathrm{int}(K_j)`$ satisfies $\rho_{ij}(x)>m_j$.
   *Proof idea:* $K_i$ lies in the half-plane $h_i-M_i h_j\le 0$, and an
   interior point of a two-dimensional convex set cannot lie on its boundary
   line.
 - **Theorem 5.2 (Capacitated conflict exchange)**. If
-  $\operatorname{int}(K_i)\cap\operatorname{int}(K_j)\neq\varnothing$,
+  $`\mathrm{int}(K_i)\cap\mathrm{int}(K_j)\neq\varnothing`$,
   exchange $p\in\arg\max_{u\in S_i}\rho_{ij}(u)$ with
   $q\in\arg\min_{v\in S_j}\rho_{ij}(v)$. This preserves capacities and
   strictly decreases $\Phi$; every such sequence terminates at an
@@ -119,11 +119,11 @@ finiteness).
   general-plus position. For every $i\neq j$ there is a line $L_{ij}$
   with complementary closed half-planes $H^i_{ij},H^j_{ij}$ such that
   (i) $e_i\subset H^i_{ij}$, $e_j\subset H^j_{ij}$;
-  (ii) $\operatorname{relint}(e_i)\cup S_i\subset\operatorname{int}(H^i_{ij})$;
-  (iii) $\operatorname{relint}(e_j)\cup S_j\subset\operatorname{int}(H^j_{ij})$.
+  (ii) $`\mathrm{relint}(e_i)\cup S_i\subset\mathrm{int}(H^i_{ij})`$;
+  (iii) $`\mathrm{relint}(e_j)\cup S_j\subset\mathrm{int}(H^j_{ij})`$.
   Adjacent edges may share an endpoint on $L_{ij}$.
   *Proof:* if $a=\max_{S_i}\rho_{ij}<b=\min_{S_j}\rho_{ij}$, take
-  $\{h_i=t h_j\}$ for $t\in(a,b)$. If $a=b=t$, the line $L_0=\{h_i=t h_j\}$ contains exactly one point of each class (general position); its
+  $`\{h_i=t h_j\}`$ for $t\in(a,b)$. If $a=b=t$, the line $`L_0=\{h_i=t h_j\}`$ contains exactly one point of each class (general position); its
   two edge supporting lines must be parallel (general-plus excludes both the
   adjacent and nonadjacent concurrency alternatives), so the compact edges
   lie strictly on their sides, and a small rotation of $L_0$ about the
@@ -136,21 +136,21 @@ finiteness).
 ## 7. Edge-attached convex regions (pp. 4–5)
 
 - **Theorem 7.1 (Capacitated edge-attached regions)**. Let
-  $P=Q_1\cdots Q_h$ be strictly convex, $A\subset\operatorname{int}(P)$,
+  $P=Q_1\cdots Q_h$ be strictly convex, $`A\subset\mathrm{int}(P)`$,
   $V(P)\cup A$ in general-plus position, and $c_1,\dots,c_h\ge 0$ with
   $\sum_i c_i=|A|$. Then there exist two-dimensional convex polygons
   $R_1,\dots,R_h\subset P$ such that
   (i) $e_i$ is an edge of $R_i$;
   (ii) no point of $A$ lies on $\partial R_i$;
-  (iii) exactly $c_i$ points of $A$ lie in $\operatorname{int}(R_i)$;
-  (iv) $\operatorname{int}(R_i)\cap\operatorname{int}(R_j)=\varnothing$ for
+  (iii) exactly $c_i$ points of $A$ lie in $`\mathrm{int}(R_i)`$;
+  (iv) $`\mathrm{int}(R_i)\cap\mathrm{int}(R_j)=\varnothing`$ for
   $i\neq j$.
   *Construction* (Eq. 11): take a minimum-potential assignment and set
   $R_i=P\cap\bigcap_{j\neq i}H^i_{ij}$, with the symmetric convention
-  $H^i_{ij}=H^i_{ji}$. Then $S_i\subset\operatorname{int}(R_i)$, points
+  $H^i_{ij}=H^i_{ji}$. Then $`S_i\subset\mathrm{int}(R_i)`$, points
   of other classes are strictly outside, the pairwise interiors are disjoint
   by complementarity, and a one-sided neighborhood of any midpoint of
-  $e_i$ makes $R_i$ two-dimensional with $R_i\cap\operatorname{aff}(e_i) =e_i$. The case $c_i=0$ is unchanged.
+  $e_i$ makes $R_i$ two-dimensional with $`R_i\cap\mathrm{aff}(e_i) =e_i`$. The case $c_i=0$ is unchanged.
 - **Remark 7.2.** The construction recovers Bui's edge, point-count and disjointness conditions. It does not guarantee coverage of $P$.
 
 ## 8. Optimization formulation (p. 5)

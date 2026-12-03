@@ -4,6 +4,8 @@ on:
     branches: [main, 'research-revision/geometry-20261203', 'research-revision/formulas-20261203']
     paths:
       - 'paper/main.tex'
+      - 'docs/**'
+      - 'README.md'
       - 'paper/Multiplicative_Area_Potentials_TCS.pdf'
       - 'paper/SOURCE_AND_PDF_SHA256SUMS'
       - '.github/workflows/build-and-sync-paper.yml'
